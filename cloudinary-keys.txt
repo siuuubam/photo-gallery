@@ -1,0 +1,3 @@
+api secret UTusqnhHOKjFYwLmoofU8BBvnZQ
+api key 954292591115618
+cloud name: dyo1vktm4
