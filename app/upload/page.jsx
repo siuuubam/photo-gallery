@@ -65,6 +65,7 @@ export default function UploadPage() {
           type="submit"
           disabled={uploading}
           style={{
+            width: '100%',
             padding: '0.7rem 1.5rem',
             background: uploading ? '#aaa' : '#0070f3',
             color: 'white',
