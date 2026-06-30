@@ -27,10 +27,44 @@ export default function Gallery() {
 
   if (loading) return <p style={{ padding: '2rem' }}>Loading photos...</p>;
 
-  return (
+  
+return (
     <main style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
-      <h1 style={{ marginBottom: '1.5rem', fontSize: '2rem' }}>📷 nErv</h1>
+      <div style={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: '1.5rem',
+        flexWrap: 'wrap',
+        gap: '1rem'
+      }}>
+        <h1 style={{ fontSize: '2rem', margin: 0 }}>📷 nErv</h1>
+        
+          href="/upload"
+          style={{
+            background: '#0070f3',
+            color: 'white',
+            padding: '0.7rem 1.4rem',
+            borderRadius: '8px',
+            textDecoration: 'none',
+            fontWeight: '600',
+            fontSize: '0.95rem',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem'
+          }}
+        >
+          ⬆ Upload Photos
+        </a>
+      </div>
+
       {photos.length === 0 && (
+
+
+
+
+
+
         <p>No photos yet. Go to /upload to add some!</p>
       )}
 
