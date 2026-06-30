@@ -1,3 +1,4 @@
+```javascript
 'use client';
 import { useEffect, useState } from 'react';
 
@@ -15,7 +16,7 @@ export default function Gallery() {
   }, []);
 
   const handleDownload = async (url, filename) => {
-    const response = await fetch(url);
+    const response = await fetch(url);     complete code iin page.js
     const blob = await response.blob();
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
@@ -80,3 +81,4 @@ export default function Gallery() {
     </main>
   );
 }
+```
