@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "My Photo Gallery",
-  description: "My personal photo gallery",
+  title: "nErv",
+  description: "nErv - my photo gallery",
 };
 
 export default function RootLayout({ children }) {

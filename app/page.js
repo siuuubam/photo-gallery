@@ -11,7 +11,7 @@ export default function Gallery() {
       .then(data => {
         setPhotos(data);
         setLoading(false);
-      });
+      });s
   }, []);
 
   const handleDownload = async (url, filename) => {
@@ -28,8 +28,7 @@ export default function Gallery() {
 
   return (
     <main style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
-      <h1 style={{ marginBottom: '1.5rem', fontSize: '2rem' }}>📷 My Photo Gallery</h1>
-
+      <h1 style={{ marginBottom: '1.5rem', fontSize: '2rem' }}>📷 nErv</h1>
       {photos.length === 0 && (
         <p>No photos yet. Go to /upload to add some!</p>
       )}

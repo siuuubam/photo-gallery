@@ -1,7 +1,7 @@
 {
-  "name": "My Photo Gallery",
-  "short_name": "Gallery",
-  "description": "My personal photo gallery",
+  "name": "nErv",
+  "short_name": "nErv",
+  "description": "nErv - my photo gallery",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f5f5f5",
