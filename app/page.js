@@ -11,7 +11,7 @@ export default function Gallery() {
       .then(data => {
         setPhotos(data);
         setLoading(false);
-      });s
+      });
   }, []);
 
   const handleDownload = async (url, filename) => {
