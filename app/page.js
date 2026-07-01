@@ -37,7 +37,7 @@ export default function Gallery() {
         gap: '1rem'
       }}>
         <h1 style={{ fontSize: '2rem', margin: 0 }}>📷 nErv</h1>
-        
+        <a
           href="/upload"
           style={{
             background: '#0070f3',
