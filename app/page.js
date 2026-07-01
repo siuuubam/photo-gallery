@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 export default function Gallery() {
   const [photos, setPhotos] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selected, setSelected] = useState(null);
 
   useEffect(() => {
     fetch('/api/photos')
@@ -24,10 +25,21 @@ export default function Gallery() {
     URL.revokeObjectURL(link.href);
   };
 
+  // Close lightbox on Escape key
+  useEffect(() => {
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setSelected(null);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, []);
+
   if (loading) return <p style={{ padding: '2rem' }}>Loading photos...</p>;
 
   return (
     <main style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
+
+      {/* Header */}
       <div style={{
         display: 'flex',
         justifyContent: 'space-between',
@@ -37,7 +49,7 @@ export default function Gallery() {
         gap: '1rem'
       }}>
         <h1 style={{ fontSize: '2rem', margin: 0 }}>📷 nErv</h1>
-        <a
+          <a
           href="/upload"
           style={{
             background: '#0070f3',
@@ -60,6 +72,7 @@ export default function Gallery() {
         <p>No photos yet. Go to /upload to add some!</p>
       )}
 
+      {/* Photo Grid */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
@@ -72,11 +85,13 @@ export default function Gallery() {
               background: 'white',
               borderRadius: '10px',
               overflow: 'hidden',
-              boxShadow: '0 2px 12px rgba(0,0,0,0.1)'
+              boxShadow: '0 2px 12px rgba(0,0,0,0.1)',
+              cursor: 'pointer'
             }}>
               <img
                 src={photo.secure_url}
                 alt={filename}
+                onClick={() => setSelected(photo)}
                 style={{ width: '100%', height: '220px', objectFit: 'cover', display: 'block' }}
               />
               <div style={{ padding: '1rem' }}>
@@ -104,6 +119,79 @@ export default function Gallery() {
           );
         })}
       </div>
+
+      {/* Lightbox */}
+      {selected && (
+        <div
+          onClick={() => setSelected(null)}
+          style={{
+            position: 'fixed',
+            top: 0, left: 0,
+            width: '100vw',
+            height: '100vh',
+            background: 'rgba(0,0,0,0.9)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1000,
+            padding: '1rem'
+          }}
+        >
+          <img
+            src={selected.secure_url}
+            alt=""
+            onClick={e => e.stopPropagation()}
+            style={{
+              maxWidth: '90vw',
+              maxHeight: '80vh',
+              borderRadius: '8px',
+              objectFit: 'contain',
+              boxShadow: '0 4px 32px rgba(0,0,0,0.5)'
+            }}
+          />
+          <div style={{
+            display: 'flex',
+            gap: '1rem',
+            marginTop: '1.5rem'
+          }}>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                handleDownload(selected.secure_url, selected.public_id.split('/').pop());
+              }}
+              style={{
+                padding: '0.7rem 1.5rem',
+                background: '#0070f3',
+                color: 'white',
+                border: 'none',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                fontSize: '1rem',
+                fontWeight: '600'
+              }}
+            >
+              ⬇ Download
+            </button>
+            <button
+              onClick={() => setSelected(null)}
+              style={{
+                padding: '0.7rem 1.5rem',
+                background: 'rgba(255,255,255,0.15)',
+                color: 'white',
+                border: '1px solid rgba(255,255,255,0.3)',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                fontSize: '1rem',
+                fontWeight: '600'
+              }}
+            >
+              ✕ Close
+            </button>
+          </div>
+        </div>
+      )}
+
     </main>
   );
 }
