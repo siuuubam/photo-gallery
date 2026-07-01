@@ -1,4 +1,3 @@
-```javascript
 'use client';
 import { useEffect, useState } from 'react';
 
@@ -16,7 +15,7 @@ export default function Gallery() {
   }, []);
 
   const handleDownload = async (url, filename) => {
-    const response = await fetch(url);     complete code iin page.js
+    const response = await fetch(url);
     const blob = await response.blob();
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
@@ -27,8 +26,7 @@ export default function Gallery() {
 
   if (loading) return <p style={{ padding: '2rem' }}>Loading photos...</p>;
 
-  
-return (
+  return (
     <main style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
       <div style={{
         display: 'flex',
@@ -59,12 +57,6 @@ return (
       </div>
 
       {photos.length === 0 && (
-
-
-
-
-
-
         <p>No photos yet. Go to /upload to add some!</p>
       )}
 
@@ -115,4 +107,3 @@ return (
     </main>
   );
 }
-```
