@@ -8,7 +8,11 @@ export async function middleware(req) {
     pathname.startsWith('/login') ||
     pathname.startsWith('/api/auth') ||
     pathname.startsWith('/_next') ||
-    pathname.startsWith('/favicon')
+    pathname.startsWith('/favicon') ||
+    pathname.startsWith('/api/photos') ||
+    pathname.startsWith('/api/upload') ||
+    pathname.startsWith('/api/delete') ||
+    pathname.startsWith('/api/admin')
   ) {
     return NextResponse.next();
   }

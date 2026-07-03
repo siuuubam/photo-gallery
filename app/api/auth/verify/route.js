@@ -56,7 +56,7 @@ export async function GET(req) {
           <meta charset="utf-8">
           <title>Logging you in...</title>
           <script>
-            document.cookie = "nerv_session=${sessionToken}; path=/; expires=${expiresAt.toUTCString()}; SameSite=Lax";
+           document.cookie = "nerv_session=${sessionToken}; path=/; SameSite=Lax; Secure";
             window.location.href = "/";
           </script>
         </head>
