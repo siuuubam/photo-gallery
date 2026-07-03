@@ -65,23 +65,67 @@ export default function Gallery() {
         gap: '1rem'
       }}>
         <h1 style={{ fontSize: '2rem', margin: 0 }}>📷 nErv</h1>
-        <a
-          href="/upload"
-          style={{
-            background: '#0070f3',
-            color: 'white',
-            padding: '0.7rem 1.4rem',
-            borderRadius: '8px',
-            textDecoration: 'none',
-            fontWeight: '600',
-            fontSize: '0.95rem',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.4rem'
-          }}
-        >
-          ⬆ Upload
-        </a>
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+           <a
+            href="/upload"
+            style={{
+              background: '#0070f3',
+              color: 'white',
+              padding: '0.7rem 1.4rem',
+              borderRadius: '8px',
+              textDecoration: 'none',
+              fontWeight: '600',
+              fontSize: '0.95rem',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem'
+            }}
+          >
+            ⬆ Upload
+          </a>
+          <a
+            href="/admin"
+            style={{
+              background: '#7c3aed',
+              color: 'white',
+              padding: '0.7rem 1.4rem',
+              borderRadius: '8px',
+              textDecoration: 'none',
+              fontWeight: '600',
+              fontSize: '0.95rem',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem'
+            }}
+          >
+            👥 Users
+          </a>
+          <button
+            onClick={async () => {
+              await fetch('/api/auth/logout', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ all: false }),
+              });
+              window.location.href = '/login';
+            }}
+            style={{
+              background: '#ef4444',
+              color: 'white',
+              padding: '0.7rem 1.4rem',
+              borderRadius: '8px',
+              border: 'none',
+              fontWeight: '600',
+              fontSize: '0.95rem',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem'
+            }}
+          >
+            🚪 Logout
+          </button>
+        </div>
       </div>
 
       {photos.length === 0 && (
