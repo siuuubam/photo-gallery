@@ -47,29 +47,36 @@ export async function GET(req) {
       expires_at: expiresAt.toISOString(),
     });
 
-    // Use a page redirect instead of Response.redirect
-    // so the cookie is set properly before redirecting
+    const expiresUTC = expiresAt.toUTCString();
+
     const html = `
       <!DOCTYPE html>
       <html>
         <head>
           <meta charset="utf-8">
           <title>Logging you in...</title>
-          <script>
-           document.cookie = "nerv_session=${sessionToken}; path=/; SameSite=Lax; Secure";
-            window.location.href = "/";
-          </script>
         </head>
         <body>
-          <p>Logging you in...</p>
+          <p>Logging you in, please wait...</p>
+          <script>
+            // Set cookie
+            document.cookie = "nerv_session=${sessionToken}; path=/; expires=${expiresUTC}; SameSite=Lax; Secure";
+            
+            // Wait a moment then redirect
+            setTimeout(function() {
+              window.location.replace("/");
+            }, 1000);
+          </script>
         </body>
       </html>
     `;
 
     return new Response(html, {
+      status: 200,
       headers: {
         'Content-Type': 'text/html',
-        'Set-Cookie': `nerv_session=${sessionToken}; Path=/; SameSite=Lax; Expires=${expiresAt.toUTCString()}`
+        'Set-Cookie': `nerv_session=${sessionToken}; Path=/; SameSite=Lax; Secure; Expires=${expiresUTC}`,
+        'Cache-Control': 'no-store'
       }
     });
 
