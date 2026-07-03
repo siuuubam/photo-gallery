@@ -1,13 +1,16 @@
 'use client';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
-  const [sent, setSent] = useState(false);
+  const [otp, setOtp] = useState('');
+  const [step, setStep] = useState('email');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const router = useRouter();
 
-  const handleSubmit = async (e) => {
+  const handleSendOTP = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError('');
@@ -21,9 +24,33 @@ export default function LoginPage() {
     const data = await res.json();
 
     if (res.ok) {
-      setSent(true);
+      setStep('otp');
     } else {
       setError(data.error || 'Something went wrong');
+    }
+
+    setLoading(false);
+  };
+
+  const handleVerifyOTP = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+
+    const res = await fetch('/api/auth/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, otp }),
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      // Set cookie in browser
+      document.cookie = `nerv_session=${data.token}; path=/; expires=${data.expires}; SameSite=Lax`;
+      router.push('/');
+    } else {
+      setError(data.error || 'Invalid code');
     }
 
     setLoading(false);
@@ -47,72 +74,110 @@ export default function LoginPage() {
         boxShadow: '0 4px 24px rgba(0,0,0,0.1)'
       }}>
         <h1 style={{ fontSize: '1.8rem', marginBottom: '0.5rem' }}>📷 nErv</h1>
-        <p style={{ color: '#666', marginBottom: '2rem' }}>
-          Enter your email to get a login link
-        </p>
 
-        {sent ? (
-          <div style={{
-            background: '#f0fdf4',
-            border: '1px solid #86efac',
-            borderRadius: '8px',
-            padding: '1.5rem',
-            textAlign: 'center'
-          }}>
-            <p style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>📧</p>
-            <p style={{ fontWeight: '600', marginBottom: '0.5rem' }}>Check your email!</p>
-            <p style={{ color: '#666', fontSize: '0.9rem' }}>
-              We sent a login link to <strong>{email}</strong>.
-              It expires in 15 minutes.
+        {step === 'email' ? (
+          <>
+            <p style={{ color: '#666', marginBottom: '2rem' }}>
+              Enter your email to get a login code
             </p>
-          </div>
+            <form onSubmit={handleSendOTP}>
+              <input
+                type="email"
+                placeholder="your@email.com"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                required
+                style={{
+                  width: '100%',
+                  padding: '0.75rem',
+                  borderRadius: '8px',
+                  border: '1px solid #ddd',
+                  fontSize: '1rem',
+                  marginBottom: '1rem',
+                  boxSizing: 'border-box'
+                }}
+              />
+              {error && <p style={{ color: '#ef4444', marginBottom: '1rem' }}>{error}</p>}
+              <button
+                type="submit"
+                disabled={loading}
+                style={{
+                  width: '100%',
+                  padding: '0.75rem',
+                  background: loading ? '#aaa' : '#0070f3',
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: '8px',
+                  fontSize: '1rem',
+                  fontWeight: '600',
+                  cursor: loading ? 'not-allowed' : 'pointer'
+                }}
+              >
+                {loading ? 'Sending...' : 'Send Code'}
+              </button>
+            </form>
+          </>
         ) : (
-          <form onSubmit={handleSubmit}>
-            <input
-              type="email"
-              placeholder="your@email.com"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              required
-              style={{
-                width: '100%',
-                padding: '0.75rem',
-                borderRadius: '8px',
-                border: '1px solid #ddd',
-                fontSize: '1rem',
-                marginBottom: '1rem',
-                boxSizing: 'border-box'
-              }}
-            />
-
-            {error && (
-              <p style={{
-                color: '#ef4444',
-                marginBottom: '1rem',
-                fontSize: '0.9rem'
-              }}>
-                {error === 'Access denied' ? '🚫 Your access has been denied.' : error}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={loading}
-              style={{
-                width: '100%',
-                padding: '0.75rem',
-                background: loading ? '#aaa' : '#0070f3',
-                color: 'white',
-                border: 'none',
-                borderRadius: '8px',
-                fontSize: '1rem',
-                fontWeight: '600',
-                cursor: loading ? 'not-allowed' : 'pointer'
-              }}
-            >
-              {loading ? 'Sending...' : 'Send Login Link'}
-            </button>
-          </form>
+          <>
+            <p style={{ color: '#666', marginBottom: '2rem' }}>
+              Enter the 6-digit code sent to <strong>{email}</strong>
+            </p>
+            <form onSubmit={handleVerifyOTP}>
+              <input
+                type="text"
+                placeholder="000000"
+                value={otp}
+                onChange={e => setOtp(e.target.value)}
+                maxLength={6}
+                required
+                style={{
+                  width: '100%',
+                  padding: '0.75rem',
+                  borderRadius: '8px',
+                  border: '1px solid #ddd',
+                  fontSize: '2rem',
+                  marginBottom: '1rem',
+                  boxSizing: 'border-box',
+                  textAlign: 'center',
+                  letterSpacing: '0.5rem'
+                }}
+              />
+              {error && <p style={{ color: '#ef4444', marginBottom: '1rem' }}>{error}</p>}
+              <button
+                type="submit"
+                disabled={loading}
+                style={{
+                  width: '100%',
+                  padding: '0.75rem',
+                  background: loading ? '#aaa' : '#0070f3',
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: '8px',
+                  fontSize: '1rem',
+                  fontWeight: '600',
+                  cursor: loading ? 'not-allowed' : 'pointer'
+                }}
+              >
+                {loading ? 'Verifying...' : 'Verify Code'}
+              </button>
+              <button
+                type="button"
+                onClick={() => { setStep('email'); setError(''); setOtp(''); }}
+                style={{
+                  width: '100%',
+                  padding: '0.75rem',
+                  background: 'transparent',
+                  color: '#666',
+                  border: 'none',
+                  fontSize: '0.9rem',
+                  cursor: 'pointer',
+                  marginTop: '0.5rem'
+                }}
+              >
+                ← Use different email
+              </button>
+            </form>
+          </>
         )}
       </div>
     </main>
