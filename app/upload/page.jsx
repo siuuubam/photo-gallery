@@ -50,7 +50,7 @@ export default function UploadPage() {
         <input
           type="file"
           multiple
-          accept="image/*"
+         accept="image/*,video/*"
           onChange={e => setFiles(Array.from(e.target.files))}
           style={{ display: 'block', marginBottom: '1rem' }}
         />
@@ -67,7 +67,7 @@ export default function UploadPage() {
           style={{
             width: '100%',
             padding: '0.7rem 1.5rem',
-            background: uploading ? '#aaa' : '#0070f3',
+            background: uploading ? '#aaaaaa' : '#0070f3',
             color: 'white',
             border: 'none',
             borderRadius: '6px',
@@ -87,7 +87,7 @@ export default function UploadPage() {
       )}
 
       <p style={{ marginTop: '2rem', color: '#888', fontSize: '0.85rem' }}>
-        <a href="/" style={{ color: '#0070f3' }}>← Back to gallery</a>
+        <a href="/" style={{ color: '#a6f300' }}>← Back to gallery</a>
       </p>
     </main>
   );

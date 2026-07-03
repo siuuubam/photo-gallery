@@ -20,13 +20,13 @@ export default function Gallery() {
     const blob = await response.blob();
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = filename || 'photo.jpg';
+    link.download = filename || 'file';
     link.click();
     URL.revokeObjectURL(link.href);
   };
 
   const handleDelete = async (public_id) => {
-    if (!confirm('Are you sure you want to delete this photo?')) return;
+    if (!confirm('Are you sure you want to delete this?')) return;
 
     const res = await fetch('/api/delete', {
       method: 'DELETE',
@@ -38,7 +38,7 @@ export default function Gallery() {
       setPhotos(photos.filter(p => p.public_id !== public_id));
       setSelected(null);
     } else {
-      alert('Failed to delete photo');
+      alert('Failed to delete');
     }
   };
 
@@ -50,7 +50,7 @@ export default function Gallery() {
     return () => window.removeEventListener('keydown', handleKey);
   }, []);
 
-  if (loading) return <p style={{ padding: '2rem' }}>Loading photos...</p>;
+  if (loading) return <p style={{ padding: '2rem' }}>Loading...</p>;
 
   return (
     <main style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
@@ -65,9 +65,7 @@ export default function Gallery() {
         gap: '1rem'
       }}>
         <h1 style={{ fontSize: '2rem', margin: 0 }}>📷 nErv</h1>
-
-          <a
-        
+        <a
           href="/upload"
           style={{
             background: '#0070f3',
@@ -82,15 +80,15 @@ export default function Gallery() {
             gap: '0.4rem'
           }}
         >
-          ⬆ Upload Photos
+          ⬆ Upload
         </a>
       </div>
 
       {photos.length === 0 && (
-        <p>No photos yet. Go to /upload to add some!</p>
+        <p>No media yet. Go to /upload to add some!</p>
       )}
 
-      {/* Photo Grid */}
+      {/* Grid */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
@@ -98,23 +96,31 @@ export default function Gallery() {
       }}>
         {photos.map(photo => {
           const filename = photo.public_id.split('/').pop();
+          const isVideo = photo.resource_type === 'video';
           return (
             <div key={photo.public_id} style={{
               background: 'white',
               borderRadius: '10px',
               overflow: 'hidden',
-              boxShadow: '0 2px 12px rgba(0,0,0,0.1)',
-              cursor: 'pointer'
+              boxShadow: '0 2px 12px rgba(0,0,0,0.1)'
             }}>
-              <img
-                src={photo.secure_url}
-                alt={filename}
-                onClick={() => setSelected(photo)}
-                style={{ width: '100%', height: '220px', objectFit: 'cover', display: 'block' }}
-              />
+              {isVideo ? (
+                <video
+                  src={photo.secure_url}
+                  onClick={() => setSelected(photo)}
+                  style={{ width: '100%', height: '220px', objectFit: 'cover', display: 'block', cursor: 'pointer' }}
+                />
+              ) : (
+                <img
+                  src={photo.secure_url}
+                  alt={filename}
+                  onClick={() => setSelected(photo)}
+                  style={{ width: '100%', height: '220px', objectFit: 'cover', display: 'block', cursor: 'pointer' }}
+                />
+              )}
               <div style={{ padding: '1rem' }}>
                 <p style={{ fontSize: '0.85rem', color: '#666', marginBottom: '0.75rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {filename}
+                  {isVideo ? '🎥 ' : '🖼 '}{filename}
                 </p>
                 <button
                   onClick={() => handleDownload(photo.secure_url, filename)}
@@ -173,22 +179,37 @@ export default function Gallery() {
             padding: '1rem'
           }}
         >
-          <img
-            src={selected.secure_url}
-            alt=""
-            onClick={e => e.stopPropagation()}
-            style={{
-              maxWidth: '90vw',
-              maxHeight: '80vh',
-              borderRadius: '8px',
-              objectFit: 'contain',
-              boxShadow: '0 4px 32px rgba(0,0,0,0.5)'
-            }}
-          />
+          {selected.resource_type === 'video' ? (
+            <video
+              src={selected.secure_url}
+              controls
+              autoPlay
+              onClick={e => e.stopPropagation()}
+              style={{
+                maxWidth: '90vw',
+                maxHeight: '80vh',
+                borderRadius: '8px'
+              }}
+            />
+          ) : (
+            <img
+              src={selected.secure_url}
+              alt=""
+              onClick={e => e.stopPropagation()}
+              style={{
+                maxWidth: '90vw',
+                maxHeight: '80vh',
+                borderRadius: '8px',
+                objectFit: 'contain'
+              }}
+            />
+          )}
           <div style={{
             display: 'flex',
             gap: '1rem',
-            marginTop: '1.5rem'
+            marginTop: '1.5rem',
+            flexWrap: 'wrap',
+            justifyContent: 'center'
           }}>
             <button
               onClick={(e) => {

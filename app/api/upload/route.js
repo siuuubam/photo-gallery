@@ -19,7 +19,7 @@ export async function POST(req) {
 
     const result = await new Promise((resolve, reject) => {
       cloudinary.uploader.upload_stream(
-        { folder: 'my-gallery' },
+        { folder: 'my-gallery', resource_type: 'auto' },
         (error, result) => {
           if (error) reject(error);
           else resolve(result);

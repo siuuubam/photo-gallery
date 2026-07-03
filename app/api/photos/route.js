@@ -9,7 +9,7 @@ cloudinary.config({
 export async function GET() {
   try {
     const result = await cloudinary.search
-      .expression('folder:my-gallery')
+      .expression('folder:my-gallery AND (resource_type:image OR resource_type:video)')
       .sort_by('created_at', 'desc')
       .max_results(100)
       .execute();
