@@ -10,7 +10,6 @@ export async function GET(req) {
       return Response.redirect(new URL('/login?error=invalid', req.url));
     }
 
-    // Find the magic link
     const { data: magicLink } = await supabase
       .from('magic_links')
       .select('*')
@@ -22,20 +21,17 @@ export async function GET(req) {
       return Response.redirect(new URL('/login?error=invalid', req.url));
     }
 
-    // Check if expired
     if (new Date(magicLink.expires_at) < new Date()) {
       return Response.redirect(new URL('/login?error=expired', req.url));
     }
 
-    // Mark link as used
     await supabase
       .from('magic_links')
       .update({ used: true })
       .eq('token', token);
 
-    // Create session
     const sessionToken = uuidv4();
-    const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000); // 30 days
+    const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
 
     const { data: user } = await supabase
       .from('users')
@@ -51,14 +47,31 @@ export async function GET(req) {
       expires_at: expiresAt.toISOString(),
     });
 
-    // Redirect to home with session cookie
-    const response = Response.redirect(new URL('/', req.url));
-    response.headers.set(
-      'Set-Cookie',
-      `nerv_session=${sessionToken}; Path=/; HttpOnly; SameSite=Lax; Expires=${expiresAt.toUTCString()}`
-    );
+    // Use a page redirect instead of Response.redirect
+    // so the cookie is set properly before redirecting
+    const html = `
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <meta charset="utf-8">
+          <title>Logging you in...</title>
+          <script>
+            document.cookie = "nerv_session=${sessionToken}; path=/; expires=${expiresAt.toUTCString()}; SameSite=Lax";
+            window.location.href = "/";
+          </script>
+        </head>
+        <body>
+          <p>Logging you in...</p>
+        </body>
+      </html>
+    `;
 
-    return response;
+    return new Response(html, {
+      headers: {
+        'Content-Type': 'text/html',
+        'Set-Cookie': `nerv_session=${sessionToken}; Path=/; SameSite=Lax; Expires=${expiresAt.toUTCString()}`
+      }
+    });
 
   } catch (error) {
     console.error('Verify error:', error);
