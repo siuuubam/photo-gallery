@@ -60,7 +60,7 @@ export async function GET(req) {
           <p>Logging you in, please wait...</p>
           <script>
             // Set cookie
-            document.cookie = "nerv_session=${sessionToken}; path=/; expires=${expiresUTC}; SameSite=Lax; Secure";
+            document.cookie = "nerv_session=${sessionToken}; path=/; expires=${expiresUTC}; SameSite=Lax";
             
             // Wait a moment then redirect
             setTimeout(function() {
@@ -75,7 +75,7 @@ export async function GET(req) {
       status: 200,
       headers: {
         'Content-Type': 'text/html',
-        'Set-Cookie': `nerv_session=${sessionToken}; Path=/; SameSite=Lax; Secure; Expires=${expiresUTC}`,
+        'Set-Cookie': `nerv_session=${sessionToken}; Path=/; SameSite=Lax; Expires=${expiresUTC}`,
         'Cache-Control': 'no-store'
       }
     });
