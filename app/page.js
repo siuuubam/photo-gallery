@@ -25,7 +25,23 @@ export default function Gallery() {
     URL.revokeObjectURL(link.href);
   };
 
-  // Close lightbox on Escape key
+  const handleDelete = async (public_id) => {
+    if (!confirm('Are you sure you want to delete this photo?')) return;
+
+    const res = await fetch('/api/delete', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ public_id }),
+    });
+
+    if (res.ok) {
+      setPhotos(photos.filter(p => p.public_id !== public_id));
+      setSelected(null);
+    } else {
+      alert('Failed to delete photo');
+    }
+  };
+
   useEffect(() => {
     const handleKey = (e) => {
       if (e.key === 'Escape') setSelected(null);
@@ -49,7 +65,9 @@ export default function Gallery() {
         gap: '1rem'
       }}>
         <h1 style={{ fontSize: '2rem', margin: 0 }}>📷 nErv</h1>
+
           <a
+        
           href="/upload"
           style={{
             background: '#0070f3',
@@ -114,6 +132,23 @@ export default function Gallery() {
                 >
                   ⬇ Download
                 </button>
+                <button
+                  onClick={() => handleDelete(photo.public_id)}
+                  style={{
+                    width: '100%',
+                    padding: '0.6rem',
+                    background: '#ff4444',
+                    color: 'white',
+                    border: 'none',
+                    borderRadius: '6px',
+                    cursor: 'pointer',
+                    fontSize: '0.95rem',
+                    fontWeight: '600',
+                    marginTop: '0.5rem'
+                  }}
+                >
+                  🗑 Delete
+                </button>
               </div>
             </div>
           );
@@ -172,6 +207,24 @@ export default function Gallery() {
               }}
             >
               ⬇ Download
+            </button>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                handleDelete(selected.public_id);
+              }}
+              style={{
+                padding: '0.7rem 1.5rem',
+                background: '#ff4444',
+                color: 'white',
+                border: 'none',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                fontSize: '1rem',
+                fontWeight: '600'
+              }}
+            >
+              🗑 Delete
             </button>
             <button
               onClick={() => setSelected(null)}
