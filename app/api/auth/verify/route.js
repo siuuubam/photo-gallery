@@ -5,13 +5,17 @@ export async function POST(req) {
   try {
     const { email, otp } = await req.json();
 
-    const { data: magicLink } = await supabase
-      .from('magic_links')
-      .select('*')
-      .eq('email', email)
-      .eq('token', otp)
-      .eq('used', false)
-      .single();
+    const { data: magicLink, error: linkError } = await supabase
+  .from('magic_links')
+  .select('*')
+  .eq('email', email.toLowerCase().trim())
+  .eq('token', otp.trim())
+  .eq('used', false)
+  .order('created_at', { ascending: false })
+  .limit(1)
+  .single();
+
+console.log('Magic link search:', { email, otp, magicLink, linkError });
 
     if (!magicLink) {
       return Response.json({ error: 'Invalid code' }, { status: 400 });
