@@ -73,7 +73,11 @@ export default function LoginPage() {
         width: '100%',
         boxShadow: '0 4px 24px rgba(0,0,0,0.1)'
       }}>
-        <h1 style={{ fontSize: '1.8rem', marginBottom: '0.5rem' }}>📷 nErv</h1>
+        <img
+  src="/logo.svg"
+  alt="nErv"
+  style={{ height: '80px', width: 'auto', marginBottom: '0.5rem' }}
+/>
 
         {step === 'email' ? (
           <>

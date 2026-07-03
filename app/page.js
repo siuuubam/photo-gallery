@@ -64,7 +64,11 @@ export default function Gallery() {
         flexWrap: 'wrap',
         gap: '1rem'
       }}>
-        <h1 style={{ fontSize: '2rem', margin: 0 }}>📷 nErv</h1>
+        <img
+  src="/logo.svg"
+  alt="nErv"
+  style={{ height: '60px', width: 'auto' }}
+/>
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
            <a
             href="/upload"

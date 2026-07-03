@@ -1,0 +1,22 @@
+<svg width="100%" viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .logo-n { font-family: Georgia, serif; font-size: 96px; font-weight: 400; font-style: italic; fill: #111; letter-spacing: -2px; }
+      .logo-E { font-family: Georgia, serif; font-size: 96px; font-weight: 700; fill: #111; letter-spacing: -2px; }
+      .logo-r { font-family: Georgia, serif; font-size: 96px; font-weight: 400; font-style: italic; fill: #666; letter-spacing: -2px; }
+      .logo-v { font-family: Georgia, serif; font-size: 96px; font-weight: 700; font-style: italic; fill: #111; letter-spacing: -2px; }
+      .tagline { font-family: Georgia, serif; font-size: 13px; font-weight: 400; fill: #999; letter-spacing: 6px; }
+      .rule { stroke: #ccc; stroke-width: 0.5; }
+    </style>
+  </defs>
+  <line x1="160" y1="80" x2="520" y2="80" class="rule"/>
+  <text x="340" y="195" text-anchor="middle" dominant-baseline="middle">
+    <tspan class="logo-n">n</tspan><tspan class="logo-E">E</tspan><tspan class="logo-r">r</tspan><tspan class="logo-v">v</tspan>
+  </text>
+  <line x1="160" y1="230" x2="520" y2="230" class="rule"/>
+  <text x="340" y="265" text-anchor="middle" class="tagline">PRESERVE WHAT MATTERS</text>
+  <line x1="160" y1="80" x2="160" y2="95" class="rule"/>
+  <line x1="520" y1="80" x2="520" y2="95" class="rule"/>
+  <line x1="160" y1="230" x2="160" y2="215" class="rule"/>
+  <line x1="520" y1="230" x2="520" y2="215" class="rule"/>
+</svg>

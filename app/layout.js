@@ -14,9 +14,11 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "nErv",
-  description: "nErv - my photo gallery",
+  description: "nErv - preserve what matters",
+  icons: {
+    icon: '/icon.svg',
+  },
 };
-
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
