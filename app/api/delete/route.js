@@ -8,13 +8,16 @@ cloudinary.config({
 
 export async function DELETE(req) {
   try {
-    const { public_id } = await req.json();
+    const { public_id, resource_type } = await req.json();
 
     if (!public_id) {
       return Response.json({ error: 'No public_id provided' }, { status: 400 });
     }
 
-    await cloudinary.uploader.destroy(public_id);
+    // Delete with correct resource type (image, video, raw)
+    await cloudinary.uploader.destroy(public_id, {
+      resource_type: resource_type || 'image'
+    });
 
     return Response.json({ success: true });
 
