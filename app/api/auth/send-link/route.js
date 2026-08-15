@@ -1,7 +1,13 @@
 import { supabase } from '@/lib/supabase';
-import { Resend } from 'resend';
+import nodemailer from 'nodemailer';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: {
+    user: process.env.GMAIL_USER,
+    pass: process.env.GMAIL_APP_PASSWORD,
+  },
+});
 
 function generateOTP() {
   return Math.floor(100000 + Math.random() * 900000).toString();
@@ -38,8 +44,8 @@ export async function POST(req) {
       expires_at: expiresAt.toISOString(),
     });
 
-    await resend.emails.send({
-      from: 'nErv <onboarding@resend.dev>',
+    await transporter.sendMail({
+      from: `nErv <${process.env.GMAIL_USER}>`,
       to: email,
       subject: `Your nErv code: ${otp}`,
       html: `
