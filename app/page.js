@@ -40,6 +40,21 @@ export default function Gallery() {
     }
   };
 
+  const handleToggleVisibility = async (photoId) => {
+    const res = await fetch('/api/photos/toggle-visibility', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ photoId }),
+    });
+    if (res.ok) {
+      const { photo: updated } = await res.json();
+      setPhotos(photos.map(p => (p.id === photoId ? { ...p, visibility: updated.visibility } : p)));
+      setSelected(prev => (prev && prev.id === photoId ? { ...prev, visibility: updated.visibility } : prev));
+    } else {
+      alert('Failed to update visibility');
+    }
+  };
+
   useEffect(() => {
     const handleKey = (e) => {
       if (e.key === 'Escape') setSelected(null);
@@ -80,6 +95,7 @@ export default function Gallery() {
           const filename = photo.public_id.split('/').pop();
           const isVideo = photo.resource_type === 'video';
           const caption = photo.context?.custom?.caption;
+          const isPublic = photo.visibility === 'public';
           return (
             <div key={photo.public_id} style={{ background: 'white', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.1)' }}>
               {isVideo ? (
@@ -99,6 +115,11 @@ export default function Gallery() {
                 <button onClick={() => handleDownload(photo.secure_url, filename)} style={{ width: '100%', padding: '0.6rem', background: '#0070f3', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '0.95rem', fontWeight: '600' }}>
                   Download
                 </button>
+                {photo.id && (
+                  <button onClick={() => handleToggleVisibility(photo.id)} style={{ width: '100%', padding: '0.6rem', background: isPublic ? '#f59e0b' : '#16a34a', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '0.95rem', fontWeight: '600', marginTop: '0.5rem' }}>
+                    {isPublic ? 'Make Private' : 'Make Public'}
+                  </button>
+                )}
                 <button onClick={() => handleDelete(photo.public_id, photo.resource_type)} style={{ width: '100%', padding: '0.6rem', background: '#ff4444', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '0.95rem', fontWeight: '600', marginTop: '0.5rem' }}>
                   Delete
                 </button>
@@ -124,6 +145,11 @@ export default function Gallery() {
             <button onClick={e => { e.stopPropagation(); handleDownload(selected.secure_url, selected.public_id.split('/').pop()); }} style={{ padding: '0.7rem 1.5rem', background: '#0070f3', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '1rem', fontWeight: '600' }}>
               Download
             </button>
+            {selected.id && (
+              <button onClick={e => { e.stopPropagation(); handleToggleVisibility(selected.id); }} style={{ padding: '0.7rem 1.5rem', background: selected.visibility === 'public' ? '#f59e0b' : '#16a34a', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '1rem', fontWeight: '600' }}>
+                {selected.visibility === 'public' ? 'Make Private' : 'Make Public'}
+              </button>
+            )}
             <button onClick={e => { e.stopPropagation(); handleDelete(selected.public_id, selected.resource_type); }} style={{ padding: '0.7rem 1.5rem', background: '#ff4444', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '1rem', fontWeight: '600' }}>
               Delete
             </button>

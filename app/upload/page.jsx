@@ -6,6 +6,7 @@ export default function UploadPage() {
   const [status, setStatus] = useState('');
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [visibility, setVisibility] = useState('private');
 
   const handleUpload = async (e) => {
     e.preventDefault();
@@ -21,6 +22,7 @@ export default function UploadPage() {
 
       const formData = new FormData();
       formData.append('file', file);
+      formData.append('visibility', visibility);
 
       const res = await fetch('/api/upload', {
         method: 'POST',
@@ -39,6 +41,7 @@ export default function UploadPage() {
     setUploading(false);
     setStatus(`✅ Done! ${uploaded} of ${files.length} photo(s) uploaded.`);
     setFiles([]);
+    setVisibility('private');
     e.target.reset();
   };
 
@@ -50,7 +53,7 @@ export default function UploadPage() {
         <input
           type="file"
           multiple
-         accept="image/*,video/*"
+          accept="image/*,video/*"
           onChange={e => setFiles(Array.from(e.target.files))}
           style={{ display: 'block', marginBottom: '1rem' }}
         />
@@ -60,6 +63,44 @@ export default function UploadPage() {
             {files.length} file(s) selected
           </p>
         )}
+
+        <div style={{ marginBottom: '1.5rem' }}>
+          <p style={{ marginBottom: '0.5rem', fontWeight: '600', fontSize: '0.9rem' }}>
+            Who can see this?
+          </p>
+          <div style={{ display: 'flex', gap: '0.75rem' }}>
+            <button
+              type="button"
+              onClick={() => setVisibility('private')}
+              style={{
+                flex: 1,
+                padding: '0.6rem',
+                borderRadius: '6px',
+                border: visibility === 'private' ? '2px solid #0070f3' : '2px solid #ddd',
+                background: visibility === 'private' ? '#eaf3ff' : 'white',
+                fontWeight: visibility === 'private' ? '700' : '500',
+                cursor: 'pointer',
+              }}
+            >
+              🔒 Private
+            </button>
+            <button
+              type="button"
+              onClick={() => setVisibility('public')}
+              style={{
+                flex: 1,
+                padding: '0.6rem',
+                borderRadius: '6px',
+                border: visibility === 'public' ? '2px solid #0070f3' : '2px solid #ddd',
+                background: visibility === 'public' ? '#eaf3ff' : 'white',
+                fontWeight: visibility === 'public' ? '700' : '500',
+                cursor: 'pointer',
+              }}
+            >
+              🌍 Public
+            </button>
+          </div>
+        </div>
 
         <button
           type="submit"
